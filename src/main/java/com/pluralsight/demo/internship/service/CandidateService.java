@@ -6,6 +6,7 @@ import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CandidateService {
@@ -24,6 +25,12 @@ public class CandidateService {
         // Same flaw as InternshipService for consistency
         return candidateRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
+    }
+    public List<Candidate> searchCandidatesByName(String name) {
+        return candidateRepository.findByNameContainingIgnoreCase(name);
+    }
+    public List<Candidate> searchCandidatesByEmail(String email) {
+        return candidateRepository.findByEmailContainingIgnoreCase(email);
     }
 
     public Candidate createCandidate(Candidate candidate) {
